@@ -1,0 +1,196 @@
+/* ==========================================================================
+   YUVADAŞ Design System Tokens (Light & Dark Themes)
+   WCAG 2.1 AA+ verified contrast pairings for both themes.
+   Structured for clean HTML-to-Figma import & 4px/8px Auto Layout rhythm.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EDE6;
+  --bg-rail: #234238;
+  --bg-rail-chip: #2F5549;
+  --bg-rail-chip-hover: #3B6658;
+  --bg-overlay: rgba(31, 41, 55, 0.56);
+  --loader-bg: rgba(250, 248, 245, 0.94);
+
+  /* Text */
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --text-muted: #5C6573;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: #E3ECE8;
+  --text-on-accent: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --color-primary: #B84724;
+  --color-primary-hover: #9A391B;
+  --color-primary-soft: #FDF0EB;
+  --color-primary-soft-text: #8C3216;
+
+  --color-sage: #2D6A4F;
+  --color-sage-dark: #1E4D38;
+  --color-sage-soft: #E8F4EE;
+
+  --color-warning-bg: #FEF3C7;
+  --color-warning-text: #92400E;
+
+  --color-error-bg: #FEF2F2;
+  --color-error-text: #B91C1C;
+  --color-error-border: #DC2626;
+
+  --color-heart: #C82333;
+  --color-heart-soft: #FDECEF;
+
+  --badge-verified-bg: rgba(255, 255, 255, 0.95);
+  --badge-microchip-bg: #EFF6FF;
+  --badge-microchip-text: #1E40AF;
+
+  /* Borders (SC 1.4.11 non-text contrast ≥ 3:1) */
+  --border-subtle: #E6DFD5;
+  --border-strong: #CFC5B7;
+  --border-input: #8A8175;
+  --border-rail-chip: rgba(255, 255, 255, 0.28);
+
+  /* Walking Dog Mascot Tokens */
+  --dog-coat: #B84724;
+  --dog-ear: #9A391B;
+  --dog-collar: #2D6A4F;
+  --dog-nose: #1F2937;
+  --dog-eye: #FAF8F5;
+  --dog-paw: #B4A899;
+  --dog-track: #C7BEB1;
+
+  /* Language Pill Thumb */
+  --lang-thumb-bg: #234238;
+
+  /* Typography — fixed rem scale for Operate clarity */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-brand: 1.625rem;  /* 26px */
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Spacing (4px / 8px scale) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+
+  --container-max: 1240px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  /* Warm Offset Shadows */
+  --shadow-sm: 0 1px 2px rgba(31, 41, 55, 0.06);
+  --shadow-card: 0 2px 6px rgba(31, 41, 55, 0.05), 0 1px 2px rgba(31, 41, 55, 0.04);
+  --shadow-card-hover: 0 10px 24px rgba(31, 41, 55, 0.10), 0 2px 6px rgba(31, 41, 55, 0.05);
+  --shadow-modal: 0 20px 44px rgba(31, 41, 55, 0.20), 0 4px 12px rgba(31, 41, 55, 0.08);
+  --shadow-nav: 0 -2px 12px rgba(31, 41, 55, 0.08);
+
+  /* Focus Rings */
+  --focus-ring: 0 0 0 2px #FAF8F5, 0 0 0 4px #B84724;
+  --focus-ring-dark: 0 0 0 2px #234238, 0 0 0 4px #FFFFFF;
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout Heights */
+  --mobile-nav-height: 64px;
+}
+
+/* ==========================================================================
+   Dark Theme Overrides
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #121715;
+  --bg-surface: #1B2320;
+  --bg-subtle: #24302C;
+  --bg-rail: #172B24;
+  --bg-rail-chip: #243E35;
+  --bg-rail-chip-hover: #2F4F44;
+  --bg-overlay: rgba(8, 12, 10, 0.72);
+  --loader-bg: rgba(18, 23, 21, 0.94);
+
+  --text-primary: #F3F0EA;
+  --text-secondary: #C7C3BA;
+  --text-muted: #A3A099;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: #D8E6DF;
+  --text-on-accent: #FFFFFF;
+
+  --color-primary: #B84724;
+  --color-primary-hover: #D4562E;
+  --color-primary-soft: #3A221A;
+  --color-primary-soft-text: #F5A386;
+
+  --color-sage: #40916C;
+  --color-sage-dark: #8BE0B8;
+  --color-sage-soft: #1B382D;
+
+  --color-warning-bg: #3A2C12;
+  --color-warning-text: #FCD37D;
+
+  --color-error-bg: #3B181A;
+  --color-error-text: #FCA5A5;
+  --color-error-border: #F87171;
+
+  --color-heart: #FB7185;
+  --color-heart-soft: #3D1921;
+
+  --badge-verified-bg: rgba(27, 35, 32, 0.94);
+  --badge-microchip-bg: #1E2E4A;
+  --badge-microchip-text: #93C5FD;
+
+  --border-subtle: #2D3B35;
+  --border-strong: #43544D;
+  --border-input: #768880;
+  --border-rail-chip: rgba(255, 255, 255, 0.24);
+
+  --dog-coat: #E07A52;
+  --dog-ear: #B84724;
+  --dog-collar: #52B788;
+  --dog-nose: #121715;
+  --dog-eye: #FAF8F5;
+  --dog-paw: #6E827A;
+  --dog-track: #43544D;
+
+  --lang-thumb-bg: #B84724;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover: 0 12px 26px rgba(0, 0, 0, 0.42);
+  --shadow-modal: 0 20px 44px rgba(0, 0, 0, 0.56);
+  --shadow-nav: 0 -2px 14px rgba(0, 0, 0, 0.42);
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hesabım (Sahiplenen) — YUVADAŞ</title>
+  <meta name="description" content="Sahiplenen hesap paneli: profil, başvurularım, favoriler karuseli ve demo rol değiştirme.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/account.css">
+</head>
+<body data-page-title-key="title.account">
+  <a href="#main-content" class="skip-link" data-i18n="skip.content">Ana içeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-location-row">
+        <a href="index.html" class="btn btn--ghost btn--sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span data-i18n="nav.home">Ana Sayfa</span>
+        </a>
+        <div class="mobile-header-actions">
+          <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Karanlık temaya geç">
+            <svg class="theme-btn__icon theme-btn__icon--moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+            <svg class="theme-btn__icon theme-btn__icon--sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <div class="lang-switch" data-active-lang="tr" role="group" aria-label="Dil seçici">
+            <span class="lang-switch__thumb" aria-hidden="true"></span>
+            <button type="button" class="lang-switch__btn" data-lang-btn="tr" aria-pressed="true">TR</button>
+            <button type="button" class="lang-switch__btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <a href="index.html" class="brand-link" aria-label="YUVADAŞ Ana Sayfa">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#FDF0EB"/><path d="M8 17.5 18 9l10 8.5v9.5a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-9.5Z" fill="#B84724"/><circle cx="15" cy="19" r="1.6" fill="#FFFFFF"/><circle cx="21" cy="19" r="1.6" fill="#FFFFFF"/><circle cx="18" cy="16.2" r="1.6" fill="#FFFFFF"/><ellipse cx="18" cy="23.2" rx="3.4" ry="2.6" fill="#FFFFFF"/></svg>
+          <span class="brand-name">YUVADAŞ</span>
+        </a>
+      </div>
+
+      <div class="header-nav-group">
+        <div class="header-controls-row">
+          <a href="shelter-account.html?action=add" class="header-volunteer-cta" data-i18n="nav.volunteerCta">İlan Ver / Gönüllü Ol</a>
+          <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Karanlık temaya geç">
+            <svg class="theme-btn__icon theme-btn__icon--moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+            <svg class="theme-btn__icon theme-btn__icon--sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <div class="lang-switch" data-active-lang="tr" role="group" aria-label="Dil seçici">
+            <span class="lang-switch__thumb" aria-hidden="true"></span>
+            <button type="button" class="lang-switch__btn" data-lang-btn="tr" aria-pressed="true">TR</button>
+            <button type="button" class="lang-switch__btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+        <nav class="header-nav" aria-label="Hesap ve araçlar">
+          <a href="account.html" class="header-nav__link" aria-current="page"><span data-i18n="nav.account">Hesabım</span></a>
+          <a href="index.html?view=favourites" class="header-nav__link"><span data-i18n="nav.favourites">Favoriler</span></a>
+          <a href="calculator.html" class="header-nav__link"><span data-i18n="nav.calculator">Maliyet Hesapla</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container acct-main">
+    <nav class="breadcrumb" aria-label="Konum yolu">
+      <ol class="breadcrumb__list">
+        <li><a href="index.html" data-i18n="nav.home">Ana Sayfa</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="breadcrumb__current" aria-current="page" data-i18n="acct.title">Hesabım</li>
+      </ol>
+    </nav>
+
+    <!-- Mock Login Panel (visible when signed out) -->
+    <section id="login-view" class="panel-card login-panel" hidden aria-labelledby="login-heading">
+      <h2 id="login-heading" class="acct-title" data-i18n="acct.loginTitle">YUVADAŞ Demo Giriş</h2>
+      <p class="muted-note" style="font-size: var(--text-sm);" data-i18n="acct.loginDesc">Firebase veya sunucu olmadan localStorage tabanlı rol geçişini test edin.</p>
+      <div class="demo-role-btns">
+        <button type="button" class="btn btn--primary" id="demo-login-adopter" data-i18n="acct.demoAdopter">Sahiplenen Girişi (Arda Gülmez)</button>
+        <button type="button" class="btn btn--secondary" id="demo-login-shelter" data-i18n="acct.demoShelter">Doğrulanmış Barınak Girişi (Menemen Bld.)</button>
+      </div>
+      <form id="mock-login-form" style="display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle);">
+        <div class="field">
+          <label for="login-email" class="field__label" data-i18n="acct.emailLabel">E-posta</label>
+          <input id="login-email" type="email" class="input" value="arda.gulmez@example.com">
+        </div>
+        <div class="field">
+          <label for="login-pass" class="field__label" data-i18n="acct.passLabel">Şifre</label>
+          <input id="login-pass" type="password" class="input" value="demo2026">
+        </div>
+        <p class="muted-note" data-i18n="acct.demoHint">Demo bilgileri hazır doldurulur; doğrudan rol seçerek de geçebilirsiniz.</p>
+        <button type="submit" class="btn btn--primary" data-i18n="acct.loginBtn">Giriş Yap</button>
+      </form>
+    </section>
+
+    <!-- Adopter Dashboard -->
+    <div id="adopter-view" style="display: flex; flex-direction: column; gap: var(--space-6);">
+      <div class="acct-header-bar">
+        <h1 class="acct-title" data-i18n="acct.title">Hesabım</h1>
+        <div class="acct-header-actions">
+          <a href="shelter-account.html" class="btn btn--secondary btn--sm" data-i18n="acct.switchShelter">Barınak Paneline Geç</a>
+          <button type="button" class="btn btn--ghost btn--sm" id="logout-btn" data-i18n="acct.logout">Çıkış Yap (Demo Giriş)</button>
+        </div>
+      </div>
+
+      <div class="acct-top-grid">
+        <section class="panel-card" aria-labelledby="profile-heading">
+          <div class="acct-header-bar">
+            <h2 id="profile-heading" class="panel-card__title" data-i18n="acct.profileTitle">Profil Bilgileri</h2>
+            <span class="badge badge--active" data-i18n="detail.verified">Doğrulandı</span>
+          </div>
+          <dl class="profile-dl">
+            <div><dt data-i18n="apply.name">Ad Soyad</dt><dd>Arda Gülmez</dd></div>
+            <div><dt data-i18n="acct.dob">Doğum Tarihi</dt><dd class="tabular-nums">18/05/2000</dd></div>
+            <div><dt data-i18n="acct.phone">Telefon</dt><dd class="tabular-nums">544 578 44 56</dd></div>
+            <div><dt data-i18n="acct.status">Hesap Durumu</dt><dd data-i18n="detail.verified">Doğrulandı</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel-card" aria-labelledby="apps-heading">
+          <h2 id="apps-heading" class="panel-card__title" data-i18n="acct.appsTitle">Başvurularım</h2>
+          <div id="apps-list" class="apps-list"></div>
+        </section>
+      </div>
+
+      <section class="panel-card" aria-labelledby="favs-heading">
+        <div class="carousel-header">
+          <h2 id="favs-heading" class="panel-card__title" data-i18n="acct.favsTitle">Favorilerim</h2>
+          <div class="carousel-controls">
+            <button type="button" class="btn--icon" id="fav-prev" data-i18n-aria="acct.prevAria" aria-label="Favorilerde sola kaydır">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="btn--icon" id="fav-next" data-i18n-aria="acct.nextAria" aria-label="Favorilerde sağa kaydır">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="fav-carousel" class="fav-carousel"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><p class="footer-brand__title">YUVADAŞ</p><p class="footer-brand__text" data-i18n="footer.tagline">Türkiye genelinde 20 büyükşehirde doğrulanmış belediye barınakları ve gönüllü kurtarıcılarla kedi, köpek ve kuşları sıcak yuvalarla buluşturuyoruz.</p></div>
+        <div><h2 class="footer-heading" data-i18n="footer.explore">Keşfet</h2><ul class="footer-links"><li><a href="index.html" data-i18n="footer.browse">Aktif İlanları İncele</a></li><li><a href="calculator.html" data-i18n="nav.calculator">Maliyet Hesapla</a></li><li><a href="about.html" data-i18n="nav.about">Hakkımızda</a></li><li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li></ul></div>
+        <div><h2 class="footer-heading" data-i18n="footer.ethicsTitle">Etik Satış Yasağı ve Sağlık Notu</h2><p class="footer-note" data-i18n="footer.ethicsText">YUVADAŞ üzerinde hayvan satışı veya ticari ücretlendirme yapılmaz. Aşı ve çip bilgisi ilanda belirtilir.</p></div>
+      </div>
+      <div class="footer-bottom"><span data-i18n="footer.copy">© 2026 YUVADAŞ · MIS 251 Dönem Projesi</span><span data-i18n="footer.honestA11y">Semantik HTML · Kontrast ve Hareket Kontrol Edildi</span></div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobil ana gezinme">
+    <a href="index.html" class="mobile-nav-item"><span class="mobile-nav-item__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.5v10a1 1 0 0 0 1 1h6v-6h4v6h6a1 1 0 0 0 1-1v-10L12 3Z"/></svg></span><span data-i18n="nav.home">Ana Sayfa</span></a>
+    <a href="account.html" class="mobile-nav-item" aria-current="page"><span class="mobile-nav-item__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span data-i18n="nav.accountShort">Hesap</span></a>
+    <a href="index.html?view=favourites" class="mobile-nav-item"><span class="mobile-nav-item__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg><span class="badge--count" data-fav-count data-count="0"></span></span><span data-i18n="nav.favourites">Favoriler</span></a>
+    <a href="calculator.html" class="mobile-nav-item"><span class="mobile-nav-item__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg></span><span data-i18n="nav.calcShort">Hesapla</span></a>
+  </nav>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

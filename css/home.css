@@ -1,0 +1,560 @@
+/* ==========================================================================
+   YUVADAŞ Home / Listings Styles
+   Walking dog divider (theme-aware tokens), 3-step adoption guide,
+   scannable 20-pet grid (static photos only — no video badges).
+   ========================================================================== */
+
+/* Signature Center Walking Dog Divider */
+.mascot-track {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  margin-block: var(--space-3) var(--space-2);
+  overflow: hidden;
+  border-bottom: 1.5px dashed var(--dog-track);
+  display: flex;
+  align-items: flex-end;
+}
+
+.mascot-track__lane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.walking-dog {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 78px;
+  height: 48px;
+  color: var(--dog-coat);
+  animation: dog-stroll 22s linear -9.5s infinite;
+  will-change: transform;
+}
+
+.walking-dog .dog-leg-a {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: leg-swing-a 0.52s ease-in-out infinite alternate;
+}
+
+.walking-dog .dog-leg-b {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: leg-swing-b 0.52s ease-in-out infinite alternate;
+}
+
+.walking-dog .dog-tail {
+  transform-box: fill-box;
+  transform-origin: bottom right;
+  animation: tail-wag 0.45s ease-in-out infinite alternate;
+}
+
+.paw-trail {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  color: var(--dog-paw);
+  animation: paw-fade 22s linear -9.5s infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes dog-stroll {
+  0% { transform: translateX(-90px); }
+  100% { transform: translateX(calc(100vw + 90px)); }
+}
+
+@keyframes paw-fade {
+  0% { transform: translateX(-200px); opacity: 0; }
+  8% { opacity: 0.85; }
+  92% { opacity: 0.85; }
+  100% { transform: translateX(calc(100vw - 20px)); opacity: 0; }
+}
+
+@keyframes leg-swing-a {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(18deg); }
+}
+
+@keyframes leg-swing-b {
+  from { transform: rotate(18deg); }
+  to { transform: rotate(-18deg); }
+}
+
+@keyframes tail-wag {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walking-dog {
+    left: 50%;
+    transform: translateX(-50%);
+    animation: none;
+  }
+  .walking-dog .dog-leg-a,
+  .walking-dog .dog-leg-b,
+  .walking-dog .dog-tail {
+    animation: none;
+  }
+  .paw-trail {
+    left: calc(50% - 110px);
+    opacity: 0.65;
+    animation: none;
+  }
+}
+
+/* How Adoption Works (3 Steps) */
+.how-it-works {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.how-it-works__heading {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-extrabold);
+  color: var(--text-primary);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .how-it-works {
+    padding: var(--space-4) var(--space-5);
+  }
+  .steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.step-card__title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary-soft-text);
+}
+
+.step-card__desc {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Listings Toolbar */
+.listings-section {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-6);
+}
+
+.listings-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .listings-toolbar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+}
+
+.listings-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.listings-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .listings-title {
+    font-size: var(--text-2xl);
+  }
+}
+
+.listings-subtitle {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.listings-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.listings-sort__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.listings-sort .select {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .listings-sort {
+    width: auto;
+  }
+  .listings-sort .select {
+    flex: none;
+    width: auto;
+    min-width: 210px;
+  }
+}
+
+/* Active Filters Chips */
+.active-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.active-filters-bar[hidden] {
+  display: none;
+}
+
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-soft-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.active-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: rgba(184, 71, 36, 0.22);
+  color: var(--color-primary-soft-text);
+}
+
+.active-chip__remove:hover {
+  background-color: rgba(184, 71, 36, 0.36);
+}
+
+/* Pet Listings Grid */
+.pet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .pet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pet-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+/* Pet Card (HTML-to-Figma Auto Layout friendly Flexbox column) */
+.pet-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-fast);
+}
+
+.pet-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+.pet-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.pet-card__img-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pet-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease-smooth);
+}
+
+.pet-card:hover .pet-card__img {
+  transform: scale(1.03);
+}
+
+.pet-card__top-badges {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.pet-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.pet-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pet-card__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+.pet-card__title a {
+  text-decoration: none;
+}
+
+.pet-card__title a:hover {
+  color: var(--color-primary-soft-text);
+  text-decoration: underline;
+}
+
+.pet-card__specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--bg-subtle);
+}
+
+.spec-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.spec-pair dt {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+}
+
+.spec-pair dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.pet-card__traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pet-card__footer {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pet-card__adoption-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pet-card__adoption-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  color: var(--color-sage-dark);
+}
+
+.pet-card__adoption-label--volunteer {
+  color: var(--color-primary-soft-text);
+}
+
+.pet-card__care-note {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+}
+
+.pet-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state__icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.empty-state__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.empty-state__text {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 42ch;
+}
+
+/* Location Modal Quick Pills */
+.location-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.location-quick-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.location-quick-pill:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.location-quick-pill[aria-pressed="true"] {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary-soft-text);
+}
+
+/* Detailed Filters Drawer Sections */
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.filter-group__legend {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
